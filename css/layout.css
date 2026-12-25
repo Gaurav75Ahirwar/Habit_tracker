@@ -1,0 +1,41 @@
+/* Main */
+.main-container {
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+/* For the Desktop Application  */
+@media (min-width: 102.4rem) {
+    .main-container {
+        width: 90%;
+        max-width: 125rem;
+        margin: 2.5rem auto;
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+
+        gap: 2rem;
+
+        height: calc(100vh - 15rem);
+    }
+
+    .goals {
+        grid-column: 1;
+        grid-row: span 2;
+    }
+
+    .productivity {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .progress {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}

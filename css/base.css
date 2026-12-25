@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* Base of the Page */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 62.5%;
+}
+
+:root {
+    --primary-color: #cddcef;
+    --background-color: #b6d0f1;
+    --text-color: #111111;
+    --border-color: rgba(0, 0, 0, 0.3);
+    --hover-bg: rgba(0, 0, 0, 0.1);
+    --transition-main: 0.5s ease;
+
+    --goal-card-pri: #682785;
+    --goal-card-bg: #f3e8ff;
+
+    --productivity-card-pri: #4a90e2;
+    --productivity-card-bg: #dceeff;
+    --ring-low: #e74c3c;
+    --ring-medium: #f1c40f;
+    --ring-high: var(--productivity-card-pri);
+
+    --progress-card-pri: #27ae60;
+    --progress-card-bg: #e8f8f0;
+}
+
+.dark-mode {
+    --primary-color: #31487d;
+    --background-color: #28334b;
+    --text-color: #e5e5e5;
+    --border-color: rgba(255, 255, 255, 0.25);
+    --hover-bg: rgba(205, 220, 239, 0.1);
+
+    --goal-card-pri: #bb86fc;
+    --goal-card-bg: #2a1b3d;
+
+    --productivity-card-pri: #4a90e2;
+    --productivity-card-bg: #1c2a3a;
+    --ring-low: #ff6b6b;
+    --ring-medium: #ffd93d;
+    --ring-high: var(--productivity-card-pri);
+
+    --progress-card-pri: #27ae60;
+    --progress-card-bg: #1b2f24;
+}
+
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+    transition:
+        background-color var(--transition-main),
+        color var(--transition-main);
+}

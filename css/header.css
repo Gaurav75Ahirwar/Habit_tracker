@@ -1,0 +1,143 @@
+/* Header  */
+.header {
+    height: 10rem;
+    display: flex;
+    align-items: center;
+    background: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 2rem;
+    transition: background-color var(--transition-main);
+    z-index: 1;
+}
+
+/* --Nav Buttons */
+.header_div_container {
+    color: var(--primary-color);
+    width: 100%;
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.cpp_container {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.cpp_container a {
+    font-size: 1.6rem;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    color: var(--text-color);
+    border-radius: 1rem 1rem 0 0;
+    position: relative;
+}
+
+/* --Nav & Login buttons handled together */
+.login_container button::after,
+.cpp_container a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 0.2rem;
+    background: var(--border-color);
+    transition: width var(--transition-main);
+}
+
+.login_container button:hover::after,
+.cpp_container a:hover::after {
+    width: 100%;
+}
+
+.login_container button:hover,
+.cpp_container a:hover {
+    background: var(--hover-bg);
+}
+
+.cpp_container a,
+.login_container button {
+    transition:
+        background-color var(--transition-main),
+        color var(--transition-main),
+        border-color var(--transition-main);
+}
+
+/* --Title badge */
+.title_container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.4rem;
+    text-align: center;
+    padding: 0.6rem 1.5rem;
+    color: var(--text-color);
+}
+
+.title_container h1 {
+    display: inline-block;
+    font-size: 5rem;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border-radius: 2rem;
+    background: var(--background-color);
+    z-index: 0;
+}
+
+.title_container h1 span:nth-child(1) {
+    color: var(--goal-card-pri);
+}
+
+.title_container h1 span:nth-child(2) {
+    color: var(--productivity-card-pri);
+}
+
+.title_container h1 span:nth-child(3) {
+    color: var(--progress-card-pri);
+}
+
+/* --Login & theme toggle */
+.login_container {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.login_container button {
+    font-size: 1.6rem;
+    padding: 0.6rem 1.2rem;
+    background: transparent;
+    border: none;
+    border-radius: 1rem 1rem 0 0;
+    color: var(--text-color);
+    transition: 0.1s;
+    position: relative;
+}
+
+#theme-toggle {
+    color: var(--text-color);
+    font-size: 1.8rem;
+    width: 5rem;
+    height: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity var(--transition-main);
+}
+
+.fade {
+    opacity: 0;
+}
+
+button,
+a {
+    cursor: pointer;
+}

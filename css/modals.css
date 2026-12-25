@@ -1,0 +1,402 @@
+/* Add Task Form  */
+/* Overlay  */
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 100;
+}
+
+/* Show State  */
+.modal.show {
+    display: flex;
+}
+
+/* Modal Box  */
+.modal-content {
+    background: var(--background-color);
+
+    padding: 2rem;
+
+    border-radius: 2rem;
+
+    width: 50rem;
+    max-width: 90%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.2rem;
+
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.25);
+    animation: modalPop var(--transition-main);
+}
+
+@keyframes modalPop {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Title  */
+.modal-content h2 {
+    color: var(--goal-card-pri);
+    display: inline-block;
+    font-size: 3rem;
+    font-weight: 500;
+    padding: 0.6rem 1.5rem;
+    margin: 2rem auto;
+    border-radius: 1rem;
+    background: var(--background-color);
+    z-index: 0;
+}
+
+/* Label  */
+.modal-content label {
+    color: var(--goal-card-pri);
+
+    font-size: 1.5rem;
+    font-weight: 500;
+
+    margin-top: 0.5rem;
+}
+
+/* Input  */
+.form-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1rem;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 1rem;
+
+    border-radius: 1rem;
+    border: 0.2rem solid var(--border-color);
+
+    font-size: 1.5rem;
+
+    background: transparent;
+    color: var(--text-color);
+    transition:
+        border-color var(--transition-main),
+        box-shadow var(--transition-main);
+}
+
+.modal-content textarea {
+    resize: none;
+    min-height: 15rem;
+    max-height: 25rem;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+/* Styling the Scrollbar  -- Task List & Add Task Desc */
+.task-list,
+.modal-content textarea,
+.edit-scroll-container {
+    /* for firefox */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+.task-list::-webkit-scrollbar,
+.modal-content textarea::-webkit-scrollbar,
+.edit-scroll-container::-webkit-scrollbar {
+    width: 0.6rem;
+}
+
+.task-list::-webkit-scrollbar-track,
+.modal-content textarea::-webkit-scrollbar-track,
+.edit-scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.task-list::-webkit-scrollbar-thumb,
+.modal-content textarea::-webkit-scrollbar-thumb,
+.edit-scroll-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 1000rem;
+    transition: background var(--transition-main);
+}
+
+.task-list::-webkit-scrollbar-thumb:hover,
+.modal-content textarea::-webkit-scrollbar-thumb:hover,
+.edit-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: var(--goal-card-pri);
+}
+
+.modal-content input::placeholder,
+.modal-content textarea::placeholder {
+    color: var(--border-color);
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+    outline: none;
+
+    border-color: var(--goal-card-pri);
+
+    box-shadow: 0 0 0 0.2rem rgba(104, 39, 133, 0.15);
+}
+
+/* Buttons */
+.form-btn {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+}
+
+.form-btn button {
+    padding: 0.6rem 1.2rem;
+
+    border-radius: 0.8rem;
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 1.5rem;
+}
+
+#save-task-btn,
+#cancel-task-btn,
+#cancel-edit-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    transition:
+        background-color var(--transition-main),
+        color var(--transition-main),
+        transform var(--transition-main),
+        box-shadow var(--transition-main),
+        outline-color var(--transition-main);
+}
+
+#save-task-btn:hover,
+#cancel-task-btn:hover,
+#cancel-edit-btn:hover {
+    color: var(--text-color);
+    outline: 0.1rem solid var(--goal-card-pri);
+    outline-offset: 0.1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transform: translateY(-0.2rem);
+}
+
+#save-task-btn:active,
+#cancel-task-btn:active,
+#cancel-edit-btn:active {
+    transform: translateY(0);
+}
+
+.form-btn button[type="submit"] {
+    background: var(--goal-card-bg);
+    color: var(--text-color);
+}
+
+.form-btn button[type="button"] {
+    background: var(--hover-bg);
+}
+
+/* Edit-task-mode Form  */
+#edit-modal .modal-content {
+    min-height: 35rem;
+    max-height: 75vh;
+    overflow: hidden;
+}
+
+.edit-scroll-container {
+    max-height: 60vh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+}
+
+/* --The header  */
+.edit-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 0.4rem 0.6rem;
+}
+
+/* --The Action button  */
+.edit-actions,
+.clear-all {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.clear-all,
+.clear-task-btn,
+.edit-task-btn {
+    background: transparent;
+    color: var(--text-color);
+    border: none;
+    padding: 0;
+    width: 3.2rem;
+    height: 3.2rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.6rem;
+    cursor: pointer;
+
+    transition:
+        background var(--transition-main),
+        color var(--transition-main),
+        outline var(--transition-main),
+        outline-offset var(--transition-main),
+        box-shadow var(--transition-main),
+        transform var(--transition-main);
+}
+
+.clear-all svg,
+.clear-task-btn svg,
+.edit-task-btn svg {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+
+.clear-all:hover,
+.clear-task-btn:hover,
+.edit-task-btn:hover {
+    background: rgba(220, 30, 30, 0.75);
+    outline: 0.2rem solid var(--border-color);
+    outline-offset: 0.2rem;
+    box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.15);
+}
+
+.clear-all:active,
+.clear-task-btn:active,
+.edit-task-btn:active {
+    transform: scale(0.95);
+}
+
+.clear-all:disabled,
+.clear-task-btn:disabled,
+.edit-task-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.clear-all:disabled:hover,
+.clear-task-btn:disabled:hover,
+.edit-task-btn:disabled:hover {
+    background: transparent;
+    outline: none;
+    transform: none;
+}
+
+.clear-all:focus,
+.clear-task-btn:focus,
+.edit-task-btn:focus {
+    outline: 0.2rem solid var(--goal-card-pri);
+    outline-offset: 0.2rem;
+}
+
+.edit-task-btn:hover {
+    background: var(--goal-card-bg);
+    color: var(--text-color);
+    outline: 0.1rem solid var(--goal-card-pri);
+}
+
+/* --The task List style */
+.edit-task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    flex: 1;
+
+    overflow: visible;
+
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.edit-task-items {
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.6rem;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.8rem;
+
+    transition: background var(--transition-main);
+}
+
+.edit-task-items:hover {
+    background: var(--hover-bg);
+}
+
+.edit-task-items:hover .edit-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.edit-task-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-color);
+    flex: 1;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.edit-actions {
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    gap: 0.8rem;
+    align-items: center;
+    justify-content: flex-end;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity var(--transition-main);
+}
+
+#cancel-edit-btn {
+    background: var(--hover-bg);
+    /* The rest was handled together with the other cancel button in the form-btn section. */
+}
