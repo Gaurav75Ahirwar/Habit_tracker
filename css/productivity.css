@@ -1,0 +1,172 @@
+/* Productivity Card */
+.productivity {
+    color: var(--productivity-card-pri);
+    background: var(--productivity-card-bg);
+
+    border-radius: 2rem;
+    padding: 2rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+}
+
+.productivity-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.productivity-header h2 {
+    display: inline-block;
+    font-size: 2.5rem;
+    font-weight: 400;
+    padding: 0.6rem 1.5rem;
+    margin: 2rem auto;
+    border-radius: 1rem;
+    background: var(--background-color);
+    z-index: 0;
+}
+
+.productivity-ring {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-ring {
+    transform: rotate(-210deg);
+}
+
+.ring-track {
+    fill: none;
+    stroke: var(--background-color);
+    stroke-width: 1.2rem;
+}
+
+.ring-progress {
+    fill: none;
+    stroke-width: 1.2rem;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.4s ease;
+}
+
+.progress-percentage {
+    position: absolute;
+    font-size: 3.4rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* Stat Grid  */
+.productivity-stats-grid {
+    width: 80%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.6rem;
+    align-items: center;
+
+    transform: translateY(-1.5rem);
+}
+
+.grid-cell {
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--text-color);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.completed-cell,
+.remaining-cell {
+    align-items: flex-start;
+}
+
+.time-bar-cell {
+    align-items: stretch;
+}
+
+.status-cell {
+    align-items: flex-start;
+}
+
+.stat-label {
+    color: var(--productivity-card-pri);
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+/* Time Bar  */
+.time-bar {
+    position: relative;
+    width: 50%;
+    height: 1rem;
+    border-radius: 1rem;
+    /* Base track colour — same as the ring track */
+    background: var(--background-color);
+    overflow: visible;
+    /* Keep a subtle border so the empty bar is visible */
+    outline: 0.1rem solid var(--border-color);
+}
+
+/* .time-bar-fill — injected by JS, grows left→right as time passes.
+   Width is set as a % (0% at midnight, ~100% at end of day). */
+.time-bar-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 1rem;
+    /* Uses the productivity primary colour to match the card's theme */
+    background: var(--productivity-card-pri);
+    opacity: 0.7;
+    /* Smooth width transition as minutes tick by */
+    transition: width 1s ease;
+    pointer-events: none;
+    /* Clicks pass through to stamps */
+}
+
+/* Stamps now use --text-color so they always contrast against
+   the fill and the bar background regardless of theme.
+   Also removed overflow:hidden from parent so stamps aren't clipped. */
+.time-stamp {
+    position: absolute;
+    /* Extend slightly above and below the bar for visibility */
+    top: -0.3rem;
+    bottom: -0.3rem;
+    width: 0.2rem;
+    border-radius: 0.1rem;
+    background: var(--text-color);
+    transition:
+        transform var(--transition-main),
+        opacity var(--transition-main);
+    /* Stack stamps above the fill layer */
+    z-index: 1;
+    cursor: default;
+}
+
+.time-stamp:hover {
+    transform: scaleY(1.15);
+    opacity: 0.7;
+}
+
+/* Quote Container  */
+.productivity-quote {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--border-color);
+    text-align: center;
+    max-width: 80%;
+}

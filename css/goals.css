@@ -1,0 +1,257 @@
+/* Goal Card */
+.goals {
+    color: var(--goal-card-pri);
+    background: var(--goal-card-bg);
+
+    max-height: calc(100vh - 15rem);
+
+    border-radius: 2rem;
+    padding: 2rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-content: space-between;
+}
+
+.goals h2 {
+    display: inline-block;
+    font-size: 4rem;
+    font-weight: 400;
+    padding: 0.6rem 1.5rem;
+    margin: 2rem auto;
+    border-radius: 1rem;
+    background: var(--background-color);
+    z-index: 0;
+}
+
+/* More into Tasks*/
+/* Task List  */
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+/* Empty Message  */
+.empty-msg {
+    color: var(--border-color);
+    text-align: center;
+    font-size: 1.5rem;
+
+    margin-top: 2rem;
+    opacity: 0.8;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    padding: 1rem;
+    gap: 1rem;
+    border-radius: 1rem;
+}
+
+/* --CheckBox */
+.task-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 2rem;
+    height: 2rem;
+
+    border: 0.2rem solid var(--text-color);
+    border-radius: 1rem;
+
+    cursor: pointer;
+    position: relative;
+
+    transition:
+        background-color var(--transition-main),
+        border-color var(--transition-main),
+        transform var(--transition-main);
+}
+
+.task-checkbox::after {
+    content: "✓";
+
+    position: absolute;
+
+    font-size: 1.5rem;
+    font-weight: bold;
+
+    color: var(--text-color);
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%) scale(0);
+
+    transition: transform var(--transition-main);
+}
+
+.task-checkbox:checked {
+    background-color: var(--goal-card-pri);
+    border-color: var(--goal-card-pri);
+
+    transform: scale(1.05);
+}
+
+.task-checkbox:checked::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.task-checkbox:hover {
+    transform: scale(1.05);
+}
+
+.task-checkbox:focus {
+    outline: 0.2rem solid var(--goal-card-pri);
+    outline-offset: 0.2rem;
+}
+
+/* --Task Description  */
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.task-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-color);
+
+    flex: 1;
+    transition:
+        text-decoration var(--transition-main),
+        opacity var(--transition-main),
+        color var(--transition-main);
+}
+
+.task-description {
+    display: none;
+
+    font-size: 1.5rem;
+    line-height: 1.5;
+
+    margin-top: 0.6rem;
+    padding-left: 3rem;
+
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* If checked  */
+.task-checkbox:checked + .task-title {
+    text-decoration: line-through;
+    opacity: 0.8;
+    color: var(--border-color);
+}
+
+.task-description.show {
+    display: block;
+}
+
+/* --Description Toggle Button  */
+.toggle-desc {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    color: var(--text-color);
+}
+
+.toggle-desc:hover {
+    background: var(--hover-bg);
+}
+
+.toggle-desc svg {
+    transition: transform var(--transition-main);
+}
+
+.toggle-desc.open svg {
+    transform: rotate(90deg);
+}
+
+/* Add Task Button  */
+.task-controls {
+    margin: auto;
+    width: 100%;
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.2rem;
+}
+
+#add-task-btn {
+    border: 0.2rem dashed var(--border-color);
+}
+
+#edit-task-mode-btn {
+    border: none;
+}
+
+#add-task-btn:hover {
+    background: var(--goal-card-pri);
+}
+
+#edit-task-mode-btn:hover {
+    background: transparent;
+
+    outline: 0.1rem solid var(--border-color);
+    outline-offset: 0.1rem;
+}
+
+/* Common properties */
+#add-task-btn,
+#edit-task-mode-btn {
+    font-size: 2rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 1rem;
+
+    background: transparent;
+    color: var(--goal-card-pri);
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    transition:
+        background-color var(--transition-main),
+        color var(--transition-main),
+        transform var(--transition-main),
+        border-color var(--transition-main),
+        box-shadow var(--transition-main),
+        outline-color var(--transition-main),
+        outline-offset var(--transition-main);
+}
+
+#add-task-btn:hover,
+#edit-task-mode-btn:hover {
+    color: var(--text-color);
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+    transform: translateY(-0.2rem);
+}
+
+#add-task-btn:active,
+#edit-task-mode-btn:active {
+    transform: translateY(0);
+}

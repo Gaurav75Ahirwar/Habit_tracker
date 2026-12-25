@@ -1,0 +1,25 @@
+/* Progress Card  */
+.progress {
+    color: var(--progress-card-pri);
+    background: var(--progress-card-bg);
+
+    border-radius: 2rem;
+    padding: 2rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: center; */
+    align-content: space-between;
+}
+
+.progress h2 {
+    display: inline-block;
+    font-size: 2.5rem;
+    font-weight: 400;
+    padding: 0.6rem 1.5rem;
+    margin: 2rem auto;
+    border-radius: 1rem;
+    background: var(--background-color);
+    z-index: 0;
+}
