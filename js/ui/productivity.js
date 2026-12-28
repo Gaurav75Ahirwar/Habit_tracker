@@ -62,7 +62,8 @@ export function renderProductivity() {
         ringProgressEl.style.strokeDashoffset = RING_ARC * (1 - percent / 100);
 
         const level = percent < 40 ? "low" : percent < 70 ? "medium" : "high";
-        // Hidden at 0%, otherwise the round line cap can leave a dot.
-        ringProgressEl.style.stroke = percent ? `var(--ring-${level})` : "none";
+        ringProgressEl.style.stroke = `var(--ring-${level})`;
+        // Faded out at 0%, otherwise the round line cap can leave a dot.
+        ringProgressEl.style.opacity = percent ? "1" : "0";
     }
 }

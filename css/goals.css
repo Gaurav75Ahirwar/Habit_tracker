@@ -149,6 +149,8 @@
 
     margin-top: 0.6rem;
     padding-left: 3rem;
+    align-self: stretch;
+    text-align: left;
 
     color: var(--text-color);
     opacity: 0.8;
