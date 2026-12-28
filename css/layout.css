@@ -6,22 +6,3 @@
     gap: 2rem;
     padding: 2rem;
 }
-
-/* For the Desktop Application  */
-@media (min-width: 1024px) {
-    .main-container {
-        width: 90%;
-        max-width: 125rem;
-        margin: 2.5rem auto;
-
-        display: grid;
-
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-    }
-
-    /* Progress spans the full width below the other two cards. */
-    .progress {
-        grid-column: 1 / -1;
-    }
-}
