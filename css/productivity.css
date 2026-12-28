@@ -52,7 +52,10 @@
     stroke-width: 1.2rem;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: stroke 0.4s ease;
+    transition:
+        stroke-dashoffset var(--transition-main),
+        stroke var(--transition-main),
+        opacity var(--transition-main);
 }
 
 .progress-percentage {
