@@ -1,5 +1,6 @@
 // state.tasks is the single source of truth.
 // Task shape: { id, title, description, completed, dateCreated, dateCompleted }
+import { dateKey, recordToday } from "./history.js";
 import { loadTasksFromStorage, saveTasksToStorage } from "./storage.js";
 
 const listeners = [];
@@ -54,8 +55,25 @@ export function clearAllTasks() {
     commit();
 }
 
+let currentDay = null;
+
+// Unticks tasks completed on an earlier day. Safe to call repeatedly.
+export function startDayIfNeeded() {
+    if (currentDay === dateKey()) return;
+    currentDay = dateKey();
+
+    state.tasks.forEach((task) => {
+        if (task.completed && dateKey(new Date(task.dateCompleted)) !== currentDay) {
+            task.completed = false;
+            task.dateCompleted = null;
+        }
+    });
+    commit();
+}
+
 // Every mutation ends here: save first, then notify the UI.
 function commit() {
     saveTasksToStorage(state.tasks);
+    recordToday(state.tasks);
     listeners.forEach((listener) => listener(state.tasks));
 }

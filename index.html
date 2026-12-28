@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/modals.css" />
     <link rel="stylesheet" href="css/productivity.css" />
     <link rel="stylesheet" href="css/progress.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
 </head>
 
 <body>
@@ -75,7 +76,7 @@
 
                 <!-- Progress Ring -->
                 <div class="productivity-ring">
-                    <svg class="progress-ring" width="160" height="160">
+                    <svg class="progress-ring" viewBox="0 0 160 160" width="160" height="160">
                         <circle class="ring-track" cx="80" cy="80" r="70" />
 
                         <circle class="ring-progress" cx="80" cy="80" r="70" />
@@ -131,6 +132,44 @@
 
             <div class="progress">
                 <h2>Progress Over Time</h2>
+
+                <div class="streaks">
+                    <p>
+                        <i data-lucide="flame"></i>
+                        <strong id="current-streak">0 days</strong> Current Streak
+                    </p>
+                    <p>
+                        <i data-lucide="rocket"></i>
+                        <strong id="longest-streak">0 days</strong> Longest Streak
+                    </p>
+                </div>
+
+                <div class="calendar-nav">
+                    <button type="button" id="calendar-prev" aria-label="Previous month">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <span id="calendar-month"></span>
+                    <button type="button" id="calendar-next" aria-label="Next month">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="weekdays">
+                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+                    <span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="calendar-grid" id="calendar-grid"></div>
+
+                <div class="calendar-legend">
+                    <span>Less</span>
+                    <span class="swatch level-0"></span>
+                    <span class="swatch level-1"></span>
+                    <span class="swatch level-2"></span>
+                    <span class="swatch level-3"></span>
+                    <span class="swatch level-4"></span>
+                    <span>More</span>
+                </div>
+                <div class="calendar-legend" id="calendar-total"></div>
             </div>
         </div>
     </main>
