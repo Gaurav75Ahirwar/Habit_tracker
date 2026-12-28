@@ -41,12 +41,12 @@ export function renderProductivity() {
             total === 0
                 ? "Starting"
                 : percent === 0
-                  ? "Just starting"
-                  : percent < 40
-                    ? "Warming up"
-                    : percent < 70
-                      ? "On track"
-                      : "Crushing it";
+                    ? "Just starting"
+                    : percent < 40
+                        ? "Warming up"
+                        : percent < 70
+                            ? "On track"
+                            : "Crushing it";
     }
 
     if (quoteEl) {
@@ -54,11 +54,16 @@ export function renderProductivity() {
             total === 0
                 ? "Add your first habit and begin."
                 : percent === 100
-                  ? "Excellent work — keep the streak alive!"
-                  : QUOTES[completed % QUOTES.length];
+                    ? "Excellent work — keep the streak alive!"
+                    : QUOTES[completed % QUOTES.length];
     }
 
     if (ringProgressEl) {
         ringProgressEl.style.strokeDashoffset = RING_ARC * (1 - percent / 100);
+
+        const level = percent < 40 ? "low" : percent < 70 ? "medium" : "high";
+        ringProgressEl.style.stroke = `var(--ring-${level})`;
+        // Faded out at 0%, otherwise the round line cap can leave a dot.
+        ringProgressEl.style.opacity = percent ? "1" : "0";
     }
 }

@@ -3,7 +3,7 @@
     color: var(--goal-card-pri);
     background: var(--goal-card-bg);
 
-    max-height: calc(100vh - 15rem);
+    max-height: max(calc(100vh - 15rem), 54rem);
 
     border-radius: 2rem;
     padding: 2rem;
@@ -149,13 +149,15 @@
 
     margin-top: 0.6rem;
     padding-left: 3rem;
+    align-self: stretch;
+    text-align: left;
 
     color: var(--text-color);
     opacity: 0.8;
 }
 
 /* If checked  */
-.task-checkbox:checked + .task-title {
+.task-checkbox:checked+.task-title {
     text-decoration: line-through;
     opacity: 0.8;
     color: var(--border-color);
